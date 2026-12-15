@@ -1,7 +1,28 @@
-I would like to briefly clarify that the project (The code is divided into hardware and software part)I shared with you was developed from scratch. It was my most recent industry project (hardware part) though it created in 2021 year, deployed on a Jetson Nano platform. Although I left the company earlier, the system continued to use afterward.
-During the interview, I realized that I had not specifically prepared for detailed C++ theory questions. You might know My second bachelor's degree learning period from 2023 ~ now，this period I focus more on theory of embedded system, Python-based work. so , actually , in the interview , I relied mainly on experience from the memory. 
+# Jetson Nano Sensing System (ROS)
 
-This is the Qt plugin I developed from scratch and integrated into two separate projects :https://github.com/yitingHH-bit/qt_model  
+An industry project from 2021, developed from scratch and deployed on an NVIDIA Jetson Nano. The system kept running in production after I left the company.
 
-The picture below is the Application (software part) installed on the windows system , shows the Lidar data and video data received from the jetson nano and the related link is:  https://www.youtube.com/watch?v=B7Z8EBj9Y_Q 
-<img width="1305" height="780" alt="image" src="https://github.com/user-attachments/assets/90d81e97-3b18-480d-bf5e-6b5bf6908aa9" />
+The project has two parts:
+
+- **Hardware side (this repository):** a ROS 1 (catkin) workspace running on the Jetson Nano. It reads a CSI camera and radar/LiDAR sensors, detects vehicles and maps them to lanes, and sends the data to a desktop client over TCP.
+- **Software side:** a Windows Qt application that receives and displays the LiDAR and video data. The Qt plugin I wrote for it is here: https://github.com/yitingHH-bit/qt_model
+
+## Packages (`roswork_4_25/src`)
+
+| Package | Purpose |
+| --- | --- |
+| `csicamera` | CSI camera capture and video streaming |
+| `mmlidar` | Reads and unpacks the radar/LiDAR data and extracts vehicles |
+| `lidar_camera` | Combines sensor data with the camera stream |
+| `mapvel` | Maps detected vehicles to lanes |
+| `ros2up`, `ros2tra` | TCP servers that send data and device state to the desktop client |
+| `bdinfo` | Time management and board information |
+| `all_msgs_srvs` | Shared ROS message and service definitions |
+
+## Demo
+
+The Windows application showing LiDAR and video data received from the Jetson Nano:
+
+<img width="1305" height="780" alt="Windows client showing LiDAR and video data" src="https://github.com/user-attachments/assets/90d81e97-3b18-480d-bf5e-6b5bf6908aa9" />
+
+Video: https://www.youtube.com/watch?v=B7Z8EBj9Y_Q
