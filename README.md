@@ -1,4 +1,6 @@
-# Jetson Nano Sensing System (ROS)
+# Jetson Nano Vehicle Monitor System (ROS)
+
+> **Commercial software.** This repository is shared for preview only; no license is granted for reuse.
 
 An industry project from 2021, developed from scratch and deployed on an NVIDIA Jetson Nano. The system kept running in production after I left the company.
 
